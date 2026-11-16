@@ -1,0 +1,180 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#3b0d1c">
+  <title>Dos años juntos ❤️ · Noviembre 2027</title>
+  <style>
+    :root{--wine:#3b0d1c;--wine-2:#5a1830;--gold:#d9b26a;--gold-light:#f3dfae;--champagne:#f8f0e1;--ink:#2b1a1f;--muted:#7a6168;--rose:#c7566f;
+      --serif:Georgia,"Times New Roman",serif;--sans:"Segoe UI",system-ui,Arial,sans-serif}
+    *{box-sizing:border-box}html{scroll-behavior:smooth}
+    body{margin:0;background:var(--champagne);color:var(--ink);font:17px/1.6 var(--sans);overflow-x:hidden}
+    img{display:block;max-width:100%}button{font:inherit}
+    :focus-visible{outline:3px solid var(--gold);outline-offset:4px}
+
+    .hero{position:relative;min-height:100vh;display:grid;place-items:center;padding:60px 16px;text-align:center;color:#fff;overflow:hidden;
+      background:radial-gradient(ellipse at 50% 35%,var(--wine-2) 0%,var(--wine) 60%,#22060f 100%)}
+    .hero::before{content:"";position:absolute;inset:0;background:radial-gradient(circle,#d9b26a22 1px,transparent 1.5px) 0 0/28px 28px}
+    .hero-inner{position:relative;z-index:2}
+    .kicker{margin:0;color:var(--gold-light);font:800 12px var(--sans);letter-spacing:.35em;text-transform:uppercase}
+    .two{display:block;margin:10px 0 0;font:400 clamp(150px,34vw,300px)/.8 var(--serif);background:linear-gradient(180deg,var(--gold-light),var(--gold) 55%,#a37a35);-webkit-background-clip:text;background-clip:text;color:transparent}
+    .hero h1{margin:4px 0 14px;font:400 clamp(34px,6vw,62px)/1.05 var(--serif);letter-spacing:.02em}
+    .lead{max-width:560px;margin:0 auto 34px;color:#f1dfe4;font:italic 19px/1.55 var(--serif)}
+
+    /* Caja de regalo */
+    .gift{position:relative;width:170px;height:150px;margin:0 auto;border:0;padding:0;background:none;cursor:pointer}
+    .gift .box{position:absolute;left:10px;right:10px;bottom:0;height:100px;background:var(--rose);border-radius:4px;box-shadow:0 20px 40px #0007}
+    .gift .lid{position:absolute;left:0;right:0;top:20px;height:34px;background:#d9657f;border-radius:4px;box-shadow:0 6px 12px #0004;transition:transform .9s cubic-bezier(.3,1.4,.5,1)}
+    .gift .box::before,.gift .lid::before{content:"";position:absolute;left:50%;top:0;bottom:0;width:22px;margin-left:-11px;background:var(--gold)}
+    .gift .bow{position:absolute;left:50%;top:-6px;width:70px;height:34px;margin-left:-35px;transition:transform .9s cubic-bezier(.3,1.4,.5,1)}
+    .gift .bow::before,.gift .bow::after{content:"";position:absolute;top:0;width:32px;height:30px;border:7px solid var(--gold);border-radius:50% 50% 0 50%}
+    .gift .bow::before{left:0;transform:rotate(-20deg)}.gift .bow::after{right:0;transform:rotate(20deg) scaleX(-1)}
+    .gift:hover .lid,.gift:hover .bow{transform:translateY(-6px) rotate(-3deg)}
+    body.opened .gift .lid,body.opened .gift .bow{transform:translateY(-140px) rotate(-24deg);opacity:0;transition:transform .9s,opacity .6s .5s}
+    .gift-hint{margin:18px 0 0;color:var(--gold-light);font-size:14px;letter-spacing:.08em}
+    .burst{position:absolute;left:50%;top:50%;width:0;height:0;z-index:1}
+    .burst img{position:absolute;width:clamp(70px,13vw,120px);aspect-ratio:1;object-fit:cover;border-radius:50%;border:4px solid var(--gold-light);box-shadow:0 10px 30px #0008;
+      transform:translate(-50%,-50%) scale(0);transition:transform 1s cubic-bezier(.3,1.4,.5,1)}
+    body.opened .burst img{transform:translate(calc(-50% + var(--x)),calc(-50% + var(--y))) scale(1)}
+    .confetti{position:fixed;inset:0;pointer-events:none;z-index:60;overflow:hidden}
+    .confetti i{position:absolute;top:-12px;width:9px;height:14px;animation:fall 3s linear forwards}
+    @keyframes fall{to{transform:translateY(108vh) rotate(720deg)}}
+
+    section{padding:90px 16px}
+    .wrap{width:min(1100px,100%);margin:0 auto}
+    .title{text-align:center;max-width:660px;margin:0 auto 46px}
+    .title small{color:var(--rose);font:800 11px var(--sans);letter-spacing:.3em;text-transform:uppercase}
+    .title h2{margin:10px 0;font:400 clamp(34px,5.4vw,54px)/1.08 var(--serif);color:var(--wine)}
+    .title p{margin:0;color:var(--muted)}
+
+    /* Números */
+    .stats{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
+    .stat{padding:28px 14px;text-align:center;background:#fff;border:1px solid #ecdcc0;border-radius:16px}
+    .stat b{display:block;font:400 clamp(36px,5vw,52px)/1 var(--serif);color:var(--wine)}
+    .stat span{display:block;margin-top:8px;color:var(--muted);font-size:14px}
+
+    /* Línea de 24 meses */
+    .timeline{display:grid;grid-template-columns:repeat(12,1fr);gap:10px;margin-top:46px}
+    .m{position:relative;aspect-ratio:1;display:grid;place-items:center;border-radius:50%;background:#fff;border:2px solid #ecdcc0;font:700 15px var(--sans);color:var(--muted);transition:background .4s,color .4s,border-color .4s,transform .4s}
+    .m.lit{background:var(--wine);border-color:var(--gold);color:var(--gold-light)}
+    .m.big{background:var(--gold);border-color:var(--wine);color:var(--wine);transform:scale(1.12)}
+    .m[data-tip]:hover::after{content:attr(data-tip);position:absolute;bottom:calc(100% + 8px);left:50%;transform:translateX(-50%);white-space:nowrap;padding:6px 10px;border-radius:8px;background:var(--wine);color:#fff;font:600 12px var(--sans);z-index:3}
+    .tl-label{display:flex;justify-content:space-between;margin-top:12px;color:var(--muted);font-size:13px}
+
+    /* Galería acordeón */
+    .accordion{display:flex;gap:10px;height:min(520px,70vh)}
+    .panel{position:relative;flex:1;min-width:0;border:0;padding:0;border-radius:18px;overflow:hidden;cursor:pointer;transition:flex .7s cubic-bezier(.3,.8,.3,1);background:#000}
+    .panel img{width:100%;height:100%;object-fit:cover;opacity:.8;transition:opacity .5s,transform .7s}
+    .panel.active{flex:5}
+    .panel.active img{opacity:1}
+    .panel span{position:absolute;left:16px;right:16px;bottom:16px;color:#fff;text-align:left;font:italic 20px/1.2 var(--serif);text-shadow:0 2px 10px #000;opacity:0;transition:opacity .4s .3s}
+    .panel.active span{opacity:1}
+    .panel b{position:absolute;top:12px;left:50%;transform:translateX(-50%);width:30px;height:30px;display:grid;place-items:center;border-radius:50%;background:var(--gold);color:var(--wine);font:700 13px var(--sans)}
+
+    .viewer{border:0;padding:0;background:transparent;max-width:92vw}
+    .viewer::backdrop{background:#22060fe8}
+    .viewer img{max-height:82vh;width:auto;margin:auto;border:6px solid var(--gold-light);border-radius:8px}
+    .viewer button{display:block;margin:14px auto 0;border:0;border-radius:999px;padding:10px 20px;background:var(--gold-light);cursor:pointer;font-weight:700}
+
+    /* Carta */
+    .letter-sec{background:var(--wine);color:#fff}
+    .letter-sec .title h2{color:#fff}.letter-sec .title small{color:var(--gold-light)}
+    .letter{width:min(760px,100%);margin:0 auto;padding:clamp(32px,6vw,64px);background:var(--champagne);color:var(--ink);border-radius:6px;border:1px solid var(--gold);
+      box-shadow:0 0 0 8px var(--wine),0 0 0 9px var(--gold),0 40px 80px #0008}
+    .letter .date{margin:0 0 8px;text-align:center;color:var(--rose);font:800 11px var(--sans);letter-spacing:.3em;text-transform:uppercase}
+    .letter h3{margin:0 0 28px;text-align:center;font:400 clamp(32px,5vw,46px)/1.12 var(--serif);color:var(--wine)}
+    .letter p{margin:0 0 17px;font:18px/1.9 var(--serif)}
+    .letter p:first-of-type::first-letter{float:left;margin:8px 10px 0 0;font:400 70px/.8 var(--serif);color:var(--gold)}
+    .sign{text-align:right;color:var(--rose);font:italic 24px var(--serif)!important}
+    .seal{display:block;width:64px;height:64px;margin:28px auto 0;display:grid;place-items:center;border-radius:50%;background:var(--rose);color:#fff;font-size:28px;box-shadow:0 6px 16px #0003}
+    footer{padding:30px 16px 44px;text-align:center;color:var(--gold-light);font-size:13px;background:var(--wine)}
+
+    @media(max-width:820px){.stats{grid-template-columns:repeat(2,1fr)}.timeline{grid-template-columns:repeat(6,1fr)}
+      .accordion{flex-direction:column;height:auto}.panel{flex:none;height:90px;transition:height .7s}.panel.active{height:min(440px,70vh)}}
+    @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition-duration:.01ms!important;transition-delay:0s!important}html{scroll-behavior:auto}}
+  </style>
+</head>
+<body>
+  <header class="hero">
+    <div class="burst" id="burst" aria-hidden="true"></div>
+    <div class="hero-inner">
+      <p class="kicker">Noviembre · 2027 · 24 meses</p>
+      <span class="two" aria-hidden="true">2</span>
+      <h1>Dos años juntos</h1>
+      <p class="lead">Veinticuatro meses, setecientos y tantos días, y un regalo que la está esperando.</p>
+      <button class="gift" type="button" id="regalo" aria-label="Abrir el regalo"><span class="box"></span><span class="lid"></span><span class="bow"></span></button>
+      <p class="gift-hint" id="hint">Toque el regalo para abrirlo</p>
+    </div>
+  </header>
+
+  <main>
+    <section>
+      <div class="wrap">
+        <div class="title"><small>Dos años en números</small><h2>Lo que llevamos construido</h2></div>
+        <div class="stats">
+          <div class="stat"><b>2</b><span>años juntos</span></div>
+          <div class="stat"><b>24</b><span>mesiversarios</span></div>
+          <div class="stat"><b data-count="730">730</b><span>días, más o menos</span></div>
+          <div class="stat"><b>1</b><span>historia que no cambiaría</span></div>
+        </div>
+        <div class="timeline" id="timeline" aria-label="Línea de tiempo de 24 meses"></div>
+        <div class="tl-label"><span>Mes 1 · noviembre 2025</span><span>Mes 24 · hoy</span></div>
+      </div>
+    </section>
+
+    <section style="padding-top:20px">
+      <div class="wrap">
+        <div class="title"><small>Nuestro álbum</small><h2>Dos años en ocho fotos</h2><p>Toque cada foto para abrirla. Tóquela otra vez para verla en grande.</p></div>
+        <div class="accordion" id="acc"></div>
+      </div>
+    </section>
+
+    <section class="letter-sec">
+      <div class="title"><small>La carta de los dos años</small><h2>Para el amor de mi vida</h2></div>
+      <article class="letter">
+        <p class="date">Noviembre de 2027 · Dos años</p>
+        <h3>Feliz segundo aniversario, mi vida</h3>
+        <p>Hoy cumplimos dos años. Me cuesta creer que ya pasaron veinticuatro meses desde que empezó esta historia, y al mismo tiempo siento que la conozco de toda la vida. Usted llegó y lo cambió todo, sin hacer ruido, con una sonrisa.</p>
+        <p>En estos dos años hemos vivido de todo: días felices que no quería que terminaran, salidas, viajes, risas hasta que nos dolía la panza, y también días difíciles en los que aprendimos a escucharnos, a tener paciencia y a no soltarnos. Cada uno de esos días me enseñó algo, y casi todo lo que aprendí fue gracias a usted.</p>
+        <p>Gracias por quererme tal como soy, por creer en mí cuando yo dudaba, por cuidarme, por sus abrazos que arreglan cualquier cosa y por la forma tan bonita en que hace que lo cotidiano se sienta especial. Admiro a la mujer que es: dedicada, trabajadora, tierna, fuerte y con un corazón enorme.</p>
+        <p>Hace un año le dije que quería vivir el segundo año con más detalles y más aventuras. Hoy le digo que quiero un tercero, y un cuarto, y todos los que la vida nos quiera dar. Quiero seguir celebrando cada mes, porque cada mes con usted es un regalo.</p>
+        <p>La amo con todo mi corazón, mi reina. Gracias por estos dos años, los mejores de mi vida. Feliz aniversario.</p>
+        <p class="sign">Hoy, mañana y siempre suyo ♥</p>
+        <span class="seal" aria-hidden="true">♥</span>
+      </article>
+    </section>
+  </main>
+  <footer>Hecho especialmente para usted · Dos años · Noviembre 2027</footer>
+  <dialog class="viewer" id="visor"><img id="vimg" src="" alt=""><button type="button" id="cerrar">Cerrar</button></dialog>
+
+  <script>
+    const calma=matchMedia('(prefers-reduced-motion: reduce)').matches;
+    // Fotos que salen del regalo
+    const burst=document.getElementById('burst'),r=Math.min(innerWidth*.42,330),ry=Math.min(innerHeight*.42,250);
+    for(let i=0;i<8;i++){const a=i/8*Math.PI*2-Math.PI/2,img=document.createElement('img');img.src=`img/${i+1}.jpeg`;img.alt='';
+      img.style.setProperty('--x',Math.cos(a)*r+'px');img.style.setProperty('--y',Math.sin(a)*ry+'px');img.style.transitionDelay=(i*.06)+'s';burst.appendChild(img)}
+    function confeti(){if(calma)return;const z=document.createElement('div');z.className='confetti';document.body.appendChild(z);const c=['#d9b26a','#f3dfae','#c7566f','#fff','#5a1830'];
+      for(let i=0;i<120;i++){const q=document.createElement('i');q.style.left=Math.random()*100+'vw';q.style.background=c[i%5];q.style.animationDelay=Math.random()*1.2+'s';q.style.animationDuration=(2.4+Math.random()*1.6)+'s';z.appendChild(q)}
+      setTimeout(()=>z.remove(),5000)}
+    document.getElementById('regalo').onclick=()=>{if(document.body.classList.contains('opened')){document.getElementById('timeline').scrollIntoView({behavior:calma?'auto':'smooth',block:'center'});return}
+      document.body.classList.add('opened');confeti();document.getElementById('hint').textContent='¡Feliz aniversario, mi amor! ♥ Baje para ver más';llenar()};
+
+    // Línea de tiempo
+    const tl=document.getElementById('timeline'),hitos={1:'Donde todo empezó',6:'Medio año',11:'A un paso del año',12:'¡Primer año!',13:'Empieza el segundo',18:'Año y medio',24:'¡Dos años!'};
+    for(let m=1;m<=24;m++){const d=document.createElement('div');d.className='m';d.textContent=m;if(hitos[m])d.dataset.tip=hitos[m];tl.appendChild(d)}
+    function llenar(){[...tl.children].forEach((d,i)=>setTimeout(()=>{d.classList.add('lit');if(i===11||i===23)d.classList.add('big')},calma?0:400+i*70))}
+    new IntersectionObserver((es,o)=>{if(es[0].isIntersecting){llenar();o.disconnect()}},{threshold:.4}).observe(tl);
+
+    // Acordeón
+    const textos=['Donde empezó todo','Nuestros días en casa','Su risa, mi sonido favorito','Atardeceres juntos','Besos que no se olvidan','Kilómetros a su lado','Aventuras nuevas','Mi hogar es usted'];
+    const acc=document.getElementById('acc'),visor=document.getElementById('visor'),vimg=document.getElementById('vimg');
+    textos.forEach((t,i)=>{const n=i+1,p=document.createElement('button');p.type='button';p.className='panel'+(i===0?' active':'');p.setAttribute('aria-label',`Recuerdo ${n}: ${t}`);
+      p.innerHTML=`<img src="img/${n}.jpeg" alt="" loading="lazy"><b>${n}</b><span>${t}</span>`;
+      p.onclick=()=>{if(p.classList.contains('active')){vimg.src=`img/${n}.jpeg`;vimg.alt=`Recuerdo ${n}: ${t}`;visor.showModal();return}
+        acc.querySelectorAll('.panel').forEach(x=>x.classList.remove('active'));p.classList.add('active')};
+      p.onmouseenter=()=>{if(matchMedia('(hover:hover)').matches){acc.querySelectorAll('.panel').forEach(x=>x.classList.remove('active'));p.classList.add('active')}};acc.appendChild(p)});
+    document.getElementById('cerrar').onclick=()=>visor.close();visor.onclick=e=>{if(e.target===visor)visor.close()};
+  </script>
+</body>
+</html>
