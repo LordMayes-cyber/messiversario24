@@ -1,7 +1,11 @@
-# Mesiversario 24 · Noviembre 2027 (dos años)
+# Dos años juntos
 
-Página para celebrar 24 meses juntos.
+Veinticuatro meses, veinte fotos y una carta.
 
-## Cambiar las fotos
+Sitio: https://lordmayes-cyber.github.io/messiversario24/
 
-Reemplaza los archivos de `img/` por fotos nuevas **con el mismo nombre**: `1.jpeg` a `8.jpeg`. No hace falta tocar el código. Cualquier orientación sirve (vertical u horizontal); la página las recorta sola.
+## Cambiar una foto
+
+Reemplace `img/N.jpeg` (N va del 1 al 20) sin cambiarle el nombre. El texto de cada foto está en `index.html`, en el `<figcaption>` que sigue a esa imagen.
+
+La carta está en `index.html`, dentro de `class="carta"`.
