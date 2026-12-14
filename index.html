@@ -3,17 +3,18 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <meta name="theme-color" content="#5a1026">
+  <meta name="theme-color" content="#4c0d22">
   <meta name="robots" content="noindex">
-  <title>Dos años juntos</title>
-  <meta name="description" content="Veinticuatro meses, veinte fotos y una carta.">
-  <meta property="og:title" content="Dos años juntos">
-  <meta property="og:description" content="Veinticuatro meses, veinte fotos y una carta.">
-  <meta property="og:image" content="https://lordmayes-cyber.github.io/messiversario24/img/6.jpeg">
+  <title>Dos años</title>
+  <meta name="description" content="Una caja con candado. La clave solo la sabe usted.">
+  <meta property="og:title" content="Dos años">
+  <meta property="og:description" content="Una caja con candado. La clave solo la sabe usted.">
+  <meta property="og:image" content="https://lordmayes-cyber.github.io/messiversario24/img/1.jpeg">
   <meta property="og:url" content="https://lordmayes-cyber.github.io/messiversario24/">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cardo:ital@0;1&display=swap">
+  <script>document.documentElement.classList.add('js');addEventListener('error',e=>{if(e.error)document.documentElement.classList.add('falla')})</script>
   <style>
     *,*::before,*::after{box-sizing:border-box}
     html{-webkit-text-size-adjust:100%;-webkit-tap-highlight-color:transparent;scroll-behavior:smooth}
@@ -45,70 +46,139 @@
     .luego{right:8px;bottom:calc(12px + env(safe-area-inset-bottom))}
     .cuenta{position:absolute;left:0;right:0;bottom:calc(24px + env(safe-area-inset-bottom));text-align:center;font-size:15px;line-height:24px;font-variant-numeric:tabular-nums;pointer-events:none}
     @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{animation-duration:.01ms!important;animation-delay:0s!important;animation-iteration-count:1!important;transition-duration:.01ms!important;transition-delay:0s!important}}
+    :root{--sale:cubic-bezier(.23,1,.32,1);--va:cubic-bezier(.77,0,.175,1);--cae:cubic-bezier(.32,.72,0,1)}
+    .escena{position:relative;height:100svh;min-height:520px;overflow:hidden;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
+    .escena img{pointer-events:none}
+    .js .sorpresa,html:not(.js) .escena,html:not(.js) .otra{display:none}
+    .js.abierta .sorpresa{display:block}
+    .js.abierta .escena{display:none}
+    .marco{position:relative;display:block;overflow:hidden}
+    .foto .marco img{width:auto}
+    .carta h2:focus{outline:0}
+    .js .carta > *{animation:llega 1.1s var(--sale) both;animation-delay:calc(var(--pausa,.2s) + var(--k)*var(--turno,.35s))}
+    @keyframes llega{from{opacity:0;transform:translateY(18px)}}
+    .ayuda{position:absolute;left:50%;bottom:calc(6px + env(safe-area-inset-bottom));z-index:20;translate:-50% 0;min-height:44px;padding:0 16px;white-space:nowrap;font-size:16px;text-decoration:underline;text-underline-offset:5px;text-decoration-thickness:1px;opacity:0;visibility:hidden;transition:opacity .6s}
+    .falla .ayuda,.ayuda.si{opacity:1;visibility:visible}
+    .otra{display:block;min-height:48px;margin:0 auto;padding:0 18px;text-decoration:underline;text-underline-offset:6px;text-decoration-thickness:1px}
+    .oculto{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
 
-    /* Todas las fotos juntas, sin nada mas, y la carta de los dos anos. */
-    :root{--fondo:#5a1026;--tinta:#fdeef0;--acento:#f4b8c2;--letra:"Cardo",Georgia,serif}
-    ::selection{color:#5a1026}
-    .inicio{min-height:100svh;display:grid;grid-template-rows:minmax(0,1fr) auto}
-    .dos{display:grid;grid-template-columns:1fr 1fr;gap:4px;min-height:0;height:calc(100svh - 230px);min-height:300px}
-    .dos button{min-height:0;height:100%;overflow:hidden;cursor:zoom-in}
-    .dos img{width:100%;height:100%;object-fit:cover}
-    .inicio > div:last-child{padding:26px 22px calc(34px + env(safe-area-inset-bottom));text-align:center}
-    h1{font-size:clamp(50px,14.6vw,104px);line-height:1;letter-spacing:-.02em}
-    .inicio p{margin-top:12px;font-size:20px;line-height:1.4;text-wrap:balance}
-    .todas{display:flex;flex-wrap:wrap;gap:4px;padding:4px 0 0}
-    .todas .foto{flex:calc(var(--r)*10) 1 calc(var(--r)*200px)}
-    .todas .foto img{aspect-ratio:var(--r);object-fit:cover}
-    .todas figcaption{display:none}
-    .carta{max-width:640px;margin:0 auto;padding:clamp(110px,24vw,170px) 26px calc(130px + env(safe-area-inset-bottom));font-size:20px;line-height:1.75}
-    .carta h2{font-size:clamp(38px,10.6vw,62px);line-height:1.08;letter-spacing:-.015em;margin-bottom:40px}
-    .carta .firma{margin-top:2em;font-style:italic;font-size:24px;color:var(--acento)}
-    @media(min-width:800px){.todas .foto{flex-basis:calc(var(--r)*330px)}.dos{height:calc(100svh - 250px)}}
-    @media(max-height:520px){.dos{height:300px}}
+    /* Una caja con candado que se abre con la fecha en que empezo todo: salen diez fotos, forman un 2 y en el fondo esta la carta. */
+    :root{--fondo:#4c0d22;--tinta:#f9ead2;--acento:#e8bd66;--visor:#fbf3e4;--visor-tinta:#4c0d22;--letra:"Cardo",Georgia,serif}
+    ::selection{color:#4c0d22}
+    .escena{text-align:center;background:radial-gradient(85% 52% at 50% 58%,#7c1a39,#4c0d22 70%,#37071a);--k:min(86vw,60svh,500px);--g:min(70vw,40svh,420px)}
+    .titulo{position:absolute;inset:calc(8.5svh + env(safe-area-inset-top)) 20px auto;transition:opacity .6s}
+    h1{font-weight:400;font-size:clamp(58px,18vw,104px);line-height:.95;letter-spacing:-.03em;color:#f3d18c}
+    .titulo p{margin-top:12px;font-size:21px;font-style:italic}
+    .caja{position:absolute;left:50%;top:calc(34svh + 14px);width:var(--k);margin-left:calc(var(--k)/-2);transition:transform 1.25s var(--va)}
+    .abierto .caja{transform:translateY(calc(100svh - 34svh - 14px - var(--k)*.3 - env(safe-area-inset-bottom)))}
+    .tapa{position:relative;z-index:1;height:calc(var(--k)*.17);margin:0 -1.2%;border-radius:calc(var(--k)*.03) calc(var(--k)*.03) 4px 4px;background:linear-gradient(#b03257,#86193c 60%,#6a0f2d);box-shadow:inset 0 2px 0 #cf6583,inset 0 -5px 0 #c4933f,inset 0 -7px 0 #f3d18c;transform-origin:50% 0;transition:transform .9s var(--va),opacity .3s .55s}
+    .abierto .tapa{transform:perspective(900px) rotateX(112deg);opacity:0}
+    .frente{position:relative;z-index:3;height:calc(var(--k)*.66);border-radius:3px 3px calc(var(--k)*.03) calc(var(--k)*.03);background:linear-gradient(#9c2449,#7c1638 55%,#5f0d29);box-shadow:0 30px 40px -14px rgb(18 1 8/.8)}
+    .esquinas{position:absolute;inset:0;width:100%;height:100%}
+    .placa{position:absolute;inset:11% 9% 12%;display:grid;grid-template-rows:1fr;border-radius:calc(var(--k)*.034);background:linear-gradient(135deg,#f7dfa4,#d3a04a 34%,#f0cf86 52%,#b98230 82%,#dcae5a);box-shadow:0 5px 12px rgb(30 2 12/.55),inset 0 1px 0 #fff4d4,inset 0 -2px 3px rgb(105 62 8/.5);padding:calc(var(--k)*.036);transition:transform .5s var(--sale)}
+    .ruedas{display:grid;grid-template-columns:1fr 1.16fr 1.3fr;gap:calc(var(--k)*.022)}
+    .rueda{position:relative;overflow:hidden;border-radius:calc(var(--k)*.018);background:#2a0813;touch-action:none;cursor:ns-resize;box-shadow:inset 0 0 0 1.5px #8c5f1c,0 1px 0 #fff0c8}
+    .rueda:focus-visible{outline-offset:1px;outline-color:#4c0d22}
+    .rueda span{position:absolute;left:0;right:0;top:50%;height:calc(var(--k)*.16);margin-top:calc(var(--k)*-.08);display:grid;place-items:center;font-size:calc(var(--k)*.092);line-height:1;color:#fbe9c8;font-variant-numeric:lining-nums;will-change:transform}
+    .rueda::after{content:"";position:absolute;inset:0;background:linear-gradient(#1b040b,#1b040bb8 20%,#0000 41%,#0000 59%,#1b040bb8 80%,#1b040b),linear-gradient(#0000 33%,rgb(243 209 140/.5) 33% 33.8%,#0000 33.8% 66.2%,rgb(243 209 140/.5) 66.2% 67%,#0000 67%);pointer-events:none}
+    .rueda.bien{box-shadow:inset 0 0 0 1.5px #ffe7a8,0 0 16px rgb(255 226 150/.75)}
+    .rueda.bien span{color:#ffd884}
+    .mal{animation:tiembla .45s}
+    @keyframes tiembla{25%{transform:translateX(-7px)}55%{transform:translateX(6px)}80%{transform:translateX(-3px)}}
+    .abierto .placa{transform:translateY(6%) scale(.96)}
+    .ayudita{position:absolute;inset:auto 20px calc(3.4svh + env(safe-area-inset-bottom));display:grid;justify-items:center;gap:4px;transition:opacity .4s}
+    #indicio{font-size:20px;font-style:italic;line-height:1.35;min-height:1.35em;text-wrap:balance}
+    #soplar{min-height:46px;padding:0 14px;font-size:18px;text-decoration:underline;text-underline-offset:5px;text-decoration-thickness:1px;color:var(--tinta)}
+    .abierto .titulo,.abierto .ayudita{opacity:0;pointer-events:none}
+    .resplandor{position:absolute;left:50%;bottom:0;width:170vmax;height:120svh;margin-left:-85vmax;background:radial-gradient(46% 78% at 50% 100%,rgb(255 222 146/.9),rgb(240 168 84/.42) 34%,#0000 74%);opacity:0;transition:opacity 1.4s .35s;pointer-events:none}
+    .abierto .resplandor{opacity:.75}
+    #polvo{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+    .dos{position:absolute;left:50%;top:calc(5svh + env(safe-area-inset-top) + var(--g)*.16);width:var(--g);height:calc(var(--g)*1.2);margin-left:calc(var(--g)/-2)}
+    .joya{--t:calc(var(--g)*.265);position:absolute;left:calc(var(--x)*100%);top:calc(var(--y)*100%);width:var(--t);aspect-ratio:.82;margin:calc(var(--t)/-1.64) 0 0 calc(var(--t)/-2);opacity:0}
+    .joya .marco{width:100%;height:100%;border-radius:50%;box-shadow:0 0 0 calc(var(--t)*.03) #f7dfa4,0 0 0 calc(var(--t)*.055) #b98230,0 10px 18px rgb(30 2 12/.5)}
+    #pie{position:absolute;left:24px;right:24px;top:calc(5svh + env(safe-area-inset-top) + var(--g)*1.6);font-size:21px;line-height:1.3;color:#fff3dc;text-shadow:0 1px 10px #4c0d22,0 0 3px #4c0d22;text-wrap:balance}
+    .carta-cerrada{position:absolute;z-index:2;left:50%;bottom:calc(var(--k)*.06);width:calc(var(--k)*.62);height:calc(var(--k)*.4);margin-left:calc(var(--k)*-.31);border-radius:4px;background:linear-gradient(#fffaf0,#f4e6cd);box-shadow:0 -4px 20px rgb(60 10 20/.35);transform:translateY(130%);visibility:hidden}
+    .carta-cerrada svg{position:absolute;inset:0;width:100%;height:100%}
+    .carta-cerrada.si{visibility:visible;transform:translateY(-120%);transition:transform 1.3s var(--sale)}
+    .carta-cerrada.lista{animation:asoma 2.4s ease-in-out infinite}
+    @keyframes asoma{50%{transform:translateY(-128%)}}
+    .hoja{position:absolute;inset:0;z-index:15;background:#fbf3e4;opacity:0;pointer-events:none}
+    .sorpresa{min-height:100svh;background:#fbf3e4;color:#4c0d22;padding-bottom:calc(50px + env(safe-area-inset-bottom))}
+    .carta{position:relative;max-width:620px;margin:0 auto;padding:calc(54px + env(safe-area-inset-top)) 28px 24px;font-size:20px;line-height:1.72;--pausa:.15s;--turno:.5s}
+    .carta > *{animation-name:dora!important;animation-duration:1.8s!important}
+    @keyframes dora{from{opacity:0;color:#c08a2f;transform:translateY(16px)}45%{color:#b98230}}
+    .adorno{display:block;width:190px;height:auto;margin:0 auto 22px;fill:none;stroke:#b98230;stroke-width:1.5;stroke-linecap:round}
+    .carta .fecha{text-align:center;font-style:italic;font-size:19px;color:#8a4a2b}
+    .carta h2{font-weight:400;font-size:clamp(46px,13.4vw,76px);line-height:1;letter-spacing:-.025em;text-align:center;margin:10px 0 38px}
+    .carta .firma{margin-top:1.7em;font-style:italic;font-size:22px}
+    .album{max-width:1060px;margin:60px auto 46px;padding:0 26px;display:grid;grid-template-columns:1fr 1fr;gap:36px 26px;text-align:center}
+    .album .marco{border-radius:50%;box-shadow:0 0 0 4px #f3d18c,0 0 0 6.5px #b98230,0 16px 24px -6px rgb(76 13 34/.4)}
+    .album figcaption{margin-top:20px;font-size:18px;font-style:italic;line-height:1.3;text-wrap:balance}
+    @media(min-width:760px){.album{grid-template-columns:repeat(5,1fr);gap:46px 34px}}
+    @media(max-height:520px){.escena{min-height:330px;--k:min(46vw,86svh);--g:min(34vw,50svh)}.titulo{right:56%;top:22svh}h1{font-size:54px}.caja{left:72%;top:14svh}.ayudita{right:56%;bottom:12svh}.abierto .caja{transform:translateY(calc(86svh - var(--k)*.34))}.dos{left:26%;top:15svh}#pie{left:50%;right:20px;top:20svh}}
   </style>
 </head>
 <body>
   <main>
-    <section class="inicio">
-      <div class="dos">
-        <button type="button" data-ver="6" aria-label="Ver en grande: Los dos abrazados junto al mural"><img src="img/6.jpeg" width="960" height="1280" alt="Los dos abrazados junto al mural" style="object-position:38% 50%" decoding="async"></button>
-        <button type="button" data-ver="3" aria-label="Ver en grande: Ella con la mano en la mejilla de él"><img src="img/3.jpeg" width="960" height="1280" alt="Ella con la mano en la mejilla de él" style="object-position:90% 50%" decoding="async"></button>
+    <section class="escena" id="escena">
+      <span class="resplandor"></span>
+      <canvas id="polvo" aria-hidden="true"></canvas>
+      <div class="titulo"><h1>Dos años</h1><p>Ponga el día en que empezó todo.</p></div>
+      <div class="caja" id="caja">
+        <div class="tapa"></div>
+        <button class="carta-cerrada" type="button" id="cerrada" aria-label="Abrir la carta" tabindex="-1"><svg viewBox="0 0 310 200" preserveAspectRatio="none" aria-hidden="true"><path d="M0 4 155 118 310 4" fill="none" stroke="#d9c29a" stroke-width="2"/><circle cx="155" cy="106" r="25" fill="#8d1b3e"/><circle cx="155" cy="106" r="19" fill="none" stroke="#c4567a" stroke-width="1.5"/><text x="155" y="116" text-anchor="middle" font-family="Cardo,Georgia,serif" font-size="29" fill="#fbe9c8" style="font-variant-numeric:lining-nums">2</text></svg></button>
+        <div class="frente">
+          <svg class="esquinas" viewBox="0 0 500 330" aria-hidden="true"><defs><linearGradient id="oro" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#fbe6ad"/><stop offset=".5" stop-color="#d3a04a"/><stop offset="1" stop-color="#a9741f"/></linearGradient></defs><g transform="translate(0 0) rotate(0)"><path d="M0 0H42Q40 14 28 16 18 18 16 28 14 40 0 42Z" fill="url(#oro)"/><circle cx="9" cy="9" r="2.6" fill="#7a5313"/></g><g transform="translate(500 0) rotate(90)"><path d="M0 0H42Q40 14 28 16 18 18 16 28 14 40 0 42Z" fill="url(#oro)"/><circle cx="9" cy="9" r="2.6" fill="#7a5313"/></g><g transform="translate(500 330) rotate(180)"><path d="M0 0H42Q40 14 28 16 18 18 16 28 14 40 0 42Z" fill="url(#oro)"/><circle cx="9" cy="9" r="2.6" fill="#7a5313"/></g><g transform="translate(0 330) rotate(270)"><path d="M0 0H42Q40 14 28 16 18 18 16 28 14 40 0 42Z" fill="url(#oro)"/><circle cx="9" cy="9" r="2.6" fill="#7a5313"/></g></svg>
+          <div class="placa" id="placa"><div class="ruedas">
+            <div class="rueda" role="spinbutton" tabindex="0" aria-label="Día"></div>
+            <div class="rueda" role="spinbutton" tabindex="0" aria-label="Mes"></div>
+            <div class="rueda" role="spinbutton" tabindex="0" aria-label="Año"></div>
+          </div></div>
+        </div>
       </div>
-      <div>
-        <h1>Dos años</h1>
-        <p>Veinticuatro meses, setecientos y tantos días, y veinte fotos de nosotros.</p>
+      <div class="dos" id="dos">
+        <span class="joya" data-pie="Así empieza casi todo: riéndonos." style="--x:0.05;--y:0.2"><span class="marco"><img src="img/1.jpeg" width="960" height="1280" alt="Los dos riendo muy juntos frente a la puerta" decoding="async" draggable="false" style="position:absolute;max-width:none;object-fit:cover;width:130.0%;height:142.1%;left:-13.7%;top:-14.0%"></span></span>
+        <span class="joya" data-pie="Las noches que no quería irme." style="--x:0.27;--y:0.02"><span class="marco"><img src="img/2.jpeg" width="1280" height="960" alt="Los dos cachete con cachete de noche" decoding="async" draggable="false" style="position:absolute;max-width:none;object-fit:cover;width:187.0%;height:115.0%;left:-34.1%;top:0.0%"></span></span>
+        <span class="joya" data-pie="El carnaval de San Miguel." style="--x:0.6;--y:0"><span class="marco"><img src="img/3.jpeg" width="960" height="1280" alt="Los dos de noche en el carnaval" decoding="async" draggable="false" style="position:absolute;max-width:none;object-fit:cover;width:125.0%;height:136.7%;left:-18.8%;top:-4.7%"></span></span>
+        <span class="joya" data-pie="Momentos antes de la desgracia." style="--x:0.88;--y:0.17"><span class="marco"><img src="img/4.jpeg" width="780" height="1040" alt="Los dos en un juego mecánico, él haciendo caras" decoding="async" draggable="false" style="position:absolute;max-width:none;object-fit:cover;width:115.0%;height:125.7%;left:-9.8%;top:-0.3%"></span></span>
+        <span class="joya" data-pie="El sushi, por usted." style="--x:0.85;--y:0.42"><span class="marco"><img src="img/5.jpeg" width="780" height="1040" alt="Los dos en la mesa con sushi" decoding="async" draggable="false" style="position:absolute;max-width:none;object-fit:cover;width:155.0%;height:169.5%;left:-15.1%;top:-21.2%"></span></span>
+        <span class="joya" data-pie="El balneario, y usted a cuestas." style="--x:0.61;--y:0.61"><span class="marco"><img src="img/6.jpeg" width="780" height="1040" alt="Ella colgada de la espalda de él en el agua" decoding="async" draggable="false" style="position:absolute;max-width:none;object-fit:cover;width:190.0%;height:207.7%;left:-45.0%;top:-103.7%"></span></span>
+        <span class="joya" data-pie="Abrazados, sin motivo." style="--x:0.35;--y:0.79"><span class="marco"><img src="img/7.jpeg" width="960" height="1280" alt="Los dos abrazados junto al mural" decoding="async" draggable="false" style="position:absolute;max-width:none;object-fit:cover;width:170.0%;height:185.9%;left:-31.6%;top:-28.1%"></span></span>
+        <span class="joya" data-pie="Su mano en mi cara." style="--x:0.06;--y:1"><span class="marco"><img src="img/8.jpeg" width="960" height="1280" alt="Ella con la mano en la mejilla de él" decoding="async" draggable="false" style="position:absolute;max-width:none;object-fit:cover;width:135.0%;height:147.6%;left:-26.9%;top:-26.8%"></span></span>
+        <span class="joya" data-pie="Su risa en el agua." style="--x:0.47;--y:1"><span class="marco"><img src="img/9.jpeg" width="960" height="1280" alt="Los dos sonriendo dentro del agua" decoding="async" draggable="false" style="position:absolute;max-width:none;object-fit:cover;width:115.0%;height:125.7%;left:0.0%;top:-17.9%"></span></span>
+        <span class="joya" data-pie="Y los que faltan." style="--x:0.88;--y:1"><span class="marco"><img src="img/10.jpeg" width="960" height="1280" alt="Los dos sonriendo frente a la puerta" decoding="async" draggable="false" style="position:absolute;max-width:none;object-fit:cover;width:112.0%;height:122.5%;left:-6.0%;top:-6.3%"></span></span>
       </div>
+      <p id="pie" aria-live="polite"></p>
+      <div class="ayudita"><p id="indicio" aria-live="polite"></p><button type="button" id="soplar">Una pista</button></div>
+      <span class="hoja" id="hoja"></span>
+      <button class="ayuda" type="button" id="ayuda" onclick="document.documentElement.classList.add('abierta');scrollTo(0,0)">Ver la carta</button>
     </section>
-    <section class="todas" aria-label="Veinte fotos de nosotros">
-      <figure class="foto" style="--r:0.750"><button type="button" aria-label="Ver en grande: Ella colgada de la espalda de él en el agua"><img src="img/1.jpeg" width="780" height="1040" alt="Ella colgada de la espalda de él en el agua" loading="lazy" decoding="async"></button><figcaption></figcaption></figure>
-      <figure class="foto" style="--r:0.750"><button type="button" aria-label="Ver en grande: Los dos en la mesa con sushi"><img src="img/2.jpeg" width="780" height="1040" alt="Los dos en la mesa con sushi" loading="lazy" decoding="async"></button><figcaption></figcaption></figure>
-      <figure class="foto" style="--r:0.750"><button type="button" aria-label="Ver en grande: Ella con la mano en la mejilla de él"><img src="img/3.jpeg" width="960" height="1280" alt="Ella con la mano en la mejilla de él" loading="lazy" decoding="async"></button><figcaption></figcaption></figure>
-      <figure class="foto" style="--r:1.333"><button type="button" aria-label="Ver en grande: Los dos amarrados en un juego de la feria"><img src="img/4.jpeg" width="1280" height="960" alt="Los dos amarrados en un juego de la feria" loading="lazy" decoding="async"></button><figcaption></figcaption></figure>
-      <figure class="foto" style="--r:0.750"><button type="button" aria-label="Ver en grande: Los dos sonriendo frente a la puerta"><img src="img/5.jpeg" width="960" height="1280" alt="Los dos sonriendo frente a la puerta" loading="lazy" decoding="async"></button><figcaption></figcaption></figure>
-      <figure class="foto" style="--r:0.750"><button type="button" aria-label="Ver en grande: Los dos abrazados junto al mural"><img src="img/6.jpeg" width="960" height="1280" alt="Los dos abrazados junto al mural" loading="lazy" decoding="async"></button><figcaption></figcaption></figure>
-      <figure class="foto" style="--r:0.750"><button type="button" aria-label="Ver en grande: Los dos de pie junto al agua verde"><img src="img/7.jpeg" width="780" height="1040" alt="Los dos de pie junto al agua verde" loading="lazy" decoding="async"></button><figcaption></figcaption></figure>
-      <figure class="foto" style="--r:0.750"><button type="button" aria-label="Ver en grande: Los dos de noche en la feria"><img src="img/8.jpeg" width="960" height="1280" alt="Los dos de noche en la feria" loading="lazy" decoding="async"></button><figcaption></figcaption></figure>
-      <figure class="foto" style="--r:1.333"><button type="button" aria-label="Ver en grande: Los dos cachete con cachete de noche"><img src="img/9.jpeg" width="1280" height="960" alt="Los dos cachete con cachete de noche" loading="lazy" decoding="async"></button><figcaption></figcaption></figure>
-      <figure class="foto" style="--r:0.750"><button type="button" aria-label="Ver en grande: Los dos sonriendo dentro del agua"><img src="img/10.jpeg" width="960" height="1280" alt="Los dos sonriendo dentro del agua" loading="lazy" decoding="async"></button><figcaption></figcaption></figure>
-      <figure class="foto" style="--r:0.750"><button type="button" aria-label="Ver en grande: Los dos riendo muy juntos frente a la puerta"><img src="img/11.jpeg" width="960" height="1280" alt="Los dos riendo muy juntos frente a la puerta" loading="lazy" decoding="async"></button><figcaption></figcaption></figure>
-      <figure class="foto" style="--r:0.750"><button type="button" aria-label="Ver en grande: Los dos en un juego mecánico, él haciendo caras"><img src="img/12.jpeg" width="780" height="1040" alt="Los dos en un juego mecánico, él haciendo caras" loading="lazy" decoding="async"></button><figcaption></figcaption></figure>
-      <figure class="foto" style="--r:0.750"><button type="button" aria-label="Ver en grande: Los dos abrazados en el agua"><img src="img/13.jpeg" width="960" height="1280" alt="Los dos abrazados en el agua" loading="lazy" decoding="async"></button><figcaption></figcaption></figure>
-      <figure class="foto" style="--r:1.333"><button type="button" aria-label="Ver en grande: Los dos muy juntos de noche"><img src="img/14.jpeg" width="1280" height="960" alt="Los dos muy juntos de noche" loading="lazy" decoding="async"></button><figcaption></figcaption></figure>
-      <figure class="foto" style="--r:0.750"><button type="button" aria-label="Ver en grande: Ella abrazándolo por la espalda de noche"><img src="img/15.jpeg" width="960" height="1280" alt="Ella abrazándolo por la espalda de noche" loading="lazy" decoding="async"></button><figcaption></figcaption></figure>
-      <figure class="foto" style="--r:0.750"><button type="button" aria-label="Ver en grande: Los dos abrazados frente al mural de Tokio"><img src="img/16.jpeg" width="960" height="1280" alt="Los dos abrazados frente al mural de Tokio" loading="lazy" decoding="async"></button><figcaption></figcaption></figure>
-      <figure class="foto" style="--r:0.750"><button type="button" aria-label="Ver en grande: Ella abrazándolo frente a la puerta"><img src="img/17.jpeg" width="960" height="1280" alt="Ella abrazándolo frente a la puerta" loading="lazy" decoding="async"></button><figcaption></figcaption></figure>
-      <figure class="foto" style="--r:0.750"><button type="button" aria-label="Ver en grande: Los dos sonriendo en la feria"><img src="img/18.jpeg" width="780" height="1040" alt="Los dos sonriendo en la feria" loading="lazy" decoding="async"></button><figcaption></figcaption></figure>
-      <figure class="foto" style="--r:0.750"><button type="button" aria-label="Ver en grande: Los dos de pie en el restaurante"><img src="img/19.jpeg" width="960" height="1280" alt="Los dos de pie en el restaurante" loading="lazy" decoding="async"></button><figcaption></figcaption></figure>
-      <figure class="foto" style="--r:0.750"><button type="button" aria-label="Ver en grande: Los dos abrazados en el agua, bajo la roca"><img src="img/20.jpeg" width="780" height="1040" alt="Los dos abrazados en el agua, bajo la roca" loading="lazy" decoding="async"></button><figcaption></figcaption></figure>
-    </section>
-    <section class="carta">
-      <h2>Feliz segundo aniversario, mi vida</h2>
-      <p>Hoy cumplimos dos años. Me cuesta creer que ya pasaron veinticuatro meses desde que empezó esta historia, y al mismo tiempo siento que la conozco de toda la vida. Usted llegó y lo cambió todo, sin hacer ruido, con una sonrisa.</p>
-      <p>En estos dos años hemos vivido de todo: días felices que no quería que terminaran, salidas, viajes, risas hasta que nos dolía la panza, y también días difíciles en los que aprendimos a escucharnos, a tener paciencia y a no soltarnos. Cada uno de esos días me enseñó algo, y casi todo lo que aprendí fue gracias a usted.</p>
-      <p>Gracias por quererme tal como soy, por creer en mí cuando yo dudaba, por cuidarme, por sus abrazos que arreglan cualquier cosa y por la forma tan bonita en que hace que lo cotidiano se sienta especial. Admiro a la mujer que es: dedicada, trabajadora, tierna, fuerte y con un corazón enorme.</p>
-      <p>Hace un año le dije que quería vivir el segundo año con más detalles y más aventuras. Hoy le digo que quiero un tercero, y un cuarto, y todos los que la vida nos quiera dar. Quiero seguir celebrando cada mes, porque cada mes con usted es un regalo.</p>
-      <p>La amo con todo mi corazón, mi reina. Gracias por estos dos años, los mejores de mi vida. Feliz aniversario.</p>
-      <p class="firma">Hoy, mañana y siempre suyo</p>
+    <section class="sorpresa">
+      <div class="carta" id="carta">
+      <svg class="adorno" viewBox="0 0 190 34" aria-hidden="true"><path d="M4 17H70M120 17H186M95 27C80 17 78 11 83 7.500 88 4.500 93 7 95 12 97 7 102 4.500 107 7.500 112 11 110 17 95 27Z"/><circle cx="74" cy="17" r="1.600" fill="#b98230"/><circle cx="116" cy="17" r="1.600" fill="#b98230"/></svg>
+      <p class="fecha" style="--k:0">14 de noviembre de 2027</p>
+      <h2 id="saludo" tabindex="-1" style="--k:1">Dos años con usted</h2>
+      <p style="--k:2">Sabía que se iba a acordar de la clave. Con ese número se abre esta caja, y con ese número empezó todo lo bonito que tengo.</p>
+      <p style="--k:3">Hoy son dos años. Me cuesta creer que ya pasaron veinticuatro meses, y al mismo tiempo siento que la conozco de toda la vida. Usted llegó y lo cambió todo sin hacer ruido, con una sonrisa.</p>
+      <p style="--k:4">Hemos vivido de todo: días que no quería que terminaran, risas hasta que nos dolía la panza y un carnaval del que todavía no nos recuperamos. También días difíciles, en los que aprendimos a escucharnos, a tener paciencia y a no soltarnos. Cada uno me enseñó algo, y casi todo lo que aprendí fue gracias a usted.</p>
+      <p style="--k:5">Gracias por quererme tal como soy, por creer en mí cuando yo dudaba y por esos abrazos que arreglan cualquier cosa. Admiro a la mujer que es: dedicada, trabajadora, tierna, fuerte y con un corazón enorme.</p>
+      <p style="--k:6">Hace un año le dije que quería vivir el segundo con más detalles y más aventuras. Hoy le digo que quiero un tercero, y un cuarto, y todos los que la vida nos quiera dar. Quiero seguir celebrando cada mes, porque cada mes con usted es un regalo.</p>
+      <p style="--k:7">La amo con todo mi corazón, mi reina. Gracias por estos dos años, los mejores de mi vida. Feliz aniversario.</p>
+      <p class="firma" style="--k:8">Hoy, mañana y siempre suyo</p>
+      </div>
+      <div class="album" role="group" aria-label="Las diez fotos de la caja">
+        <figure class="foto"><button type="button" aria-label="Ver en grande: Los dos riendo muy juntos frente a la puerta"><span class="marco" style="aspect-ratio:0.820"><img loading="lazy" src="img/1.jpeg" width="960" height="1280" alt="Los dos riendo muy juntos frente a la puerta" decoding="async" draggable="false" style="position:absolute;max-width:none;object-fit:cover;width:130.0%;height:142.1%;left:-13.7%;top:-14.0%"></span></button><figcaption>Así empieza casi todo: riéndonos.</figcaption></figure>
+        <figure class="foto"><button type="button" aria-label="Ver en grande: Los dos cachete con cachete de noche"><span class="marco" style="aspect-ratio:0.820"><img loading="lazy" src="img/2.jpeg" width="1280" height="960" alt="Los dos cachete con cachete de noche" decoding="async" draggable="false" style="position:absolute;max-width:none;object-fit:cover;width:187.0%;height:115.0%;left:-34.1%;top:0.0%"></span></button><figcaption>Las noches que no quería irme.</figcaption></figure>
+        <figure class="foto"><button type="button" aria-label="Ver en grande: Los dos de noche en el carnaval"><span class="marco" style="aspect-ratio:0.820"><img loading="lazy" src="img/3.jpeg" width="960" height="1280" alt="Los dos de noche en el carnaval" decoding="async" draggable="false" style="position:absolute;max-width:none;object-fit:cover;width:125.0%;height:136.7%;left:-18.8%;top:-4.7%"></span></button><figcaption>El carnaval de San Miguel.</figcaption></figure>
+        <figure class="foto"><button type="button" aria-label="Ver en grande: Los dos en un juego mecánico, él haciendo caras"><span class="marco" style="aspect-ratio:0.820"><img loading="lazy" src="img/4.jpeg" width="780" height="1040" alt="Los dos en un juego mecánico, él haciendo caras" decoding="async" draggable="false" style="position:absolute;max-width:none;object-fit:cover;width:115.0%;height:125.7%;left:-9.8%;top:-0.3%"></span></button><figcaption>Momentos antes de la desgracia.</figcaption></figure>
+        <figure class="foto"><button type="button" aria-label="Ver en grande: Los dos en la mesa con sushi"><span class="marco" style="aspect-ratio:0.820"><img loading="lazy" src="img/5.jpeg" width="780" height="1040" alt="Los dos en la mesa con sushi" decoding="async" draggable="false" style="position:absolute;max-width:none;object-fit:cover;width:155.0%;height:169.5%;left:-15.1%;top:-21.2%"></span></button><figcaption>El sushi, por usted.</figcaption></figure>
+        <figure class="foto"><button type="button" aria-label="Ver en grande: Ella colgada de la espalda de él en el agua"><span class="marco" style="aspect-ratio:0.820"><img loading="lazy" src="img/6.jpeg" width="780" height="1040" alt="Ella colgada de la espalda de él en el agua" decoding="async" draggable="false" style="position:absolute;max-width:none;object-fit:cover;width:190.0%;height:207.7%;left:-45.0%;top:-103.7%"></span></button><figcaption>El balneario, y usted a cuestas.</figcaption></figure>
+        <figure class="foto"><button type="button" aria-label="Ver en grande: Los dos abrazados junto al mural"><span class="marco" style="aspect-ratio:0.820"><img loading="lazy" src="img/7.jpeg" width="960" height="1280" alt="Los dos abrazados junto al mural" decoding="async" draggable="false" style="position:absolute;max-width:none;object-fit:cover;width:170.0%;height:185.9%;left:-31.6%;top:-28.1%"></span></button><figcaption>Abrazados, sin motivo.</figcaption></figure>
+        <figure class="foto"><button type="button" aria-label="Ver en grande: Ella con la mano en la mejilla de él"><span class="marco" style="aspect-ratio:0.820"><img loading="lazy" src="img/8.jpeg" width="960" height="1280" alt="Ella con la mano en la mejilla de él" decoding="async" draggable="false" style="position:absolute;max-width:none;object-fit:cover;width:135.0%;height:147.6%;left:-26.9%;top:-26.8%"></span></button><figcaption>Su mano en mi cara.</figcaption></figure>
+        <figure class="foto"><button type="button" aria-label="Ver en grande: Los dos sonriendo dentro del agua"><span class="marco" style="aspect-ratio:0.820"><img loading="lazy" src="img/9.jpeg" width="960" height="1280" alt="Los dos sonriendo dentro del agua" decoding="async" draggable="false" style="position:absolute;max-width:none;object-fit:cover;width:115.0%;height:125.7%;left:0.0%;top:-17.9%"></span></button><figcaption>Su risa en el agua.</figcaption></figure>
+        <figure class="foto"><button type="button" aria-label="Ver en grande: Los dos sonriendo frente a la puerta"><span class="marco" style="aspect-ratio:0.820"><img loading="lazy" src="img/10.jpeg" width="960" height="1280" alt="Los dos sonriendo frente a la puerta" decoding="async" draggable="false" style="position:absolute;max-width:none;object-fit:cover;width:112.0%;height:122.5%;left:-6.0%;top:-6.3%"></span></button><figcaption>Y los que faltan.</figcaption></figure>
+      </div>
+      <button class="otra" type="button" id="otra">Verlo otra vez</button>
     </section>
   </main>
 
@@ -123,7 +193,6 @@
   <script>
     const $ = id => document.getElementById(id);
     const quieto = matchMedia('(prefers-reduced-motion: reduce)');
-    document.documentElement.classList.add('js');
 
     /* Visor: toque una foto para verla en grande */
     const visor = $('visor'), pista = $('pista'), fotos = [...document.querySelectorAll('.foto')];
@@ -158,6 +227,110 @@
     });
     addEventListener('resize', () => { if (visor.open) ir(actual, false); });
     document.querySelectorAll('[data-ver]').forEach(b => b.addEventListener('click', () => verFoto(b.dataset.ver - 1)));
+
+    /* La carta toma el lugar de la escena cuando termina la sorpresa */
+    const raiz = document.documentElement, escena = document.querySelector('.escena'), ayuda = $('ayuda');
+    const pausa = ms => new Promise(r => setTimeout(r, quieto.matches ? Math.min(ms, 120) : ms));
+    const vibra = p => { try { navigator.vibrate?.(p); } catch {} };
+    const entre = (a, v, b) => Math.max(a, Math.min(b, v));
+    let alAbrir = () => {};
+    history.scrollRestoration = 'manual';
+    function abrirCarta() {
+      if (raiz.classList.contains('abierta')) return;
+      raiz.classList.add('abierta'); scrollTo({ top: 0, behavior: 'instant' });
+      $('saludo').focus({ preventScroll: true }); alAbrir();
+    }
+    ayuda.onclick = abrirCarta;
+    $('otra').onclick = () => location.replace(location.pathname);
+    /* Si pasa un buen rato sin avanzar, aparece un atajo a la carta */
+    let rato = 0;
+    function avance() { ayuda.classList.remove('si'); clearTimeout(rato); rato = setTimeout(() => ayuda.classList.add('si'), 45000); }
+    avance();
+    /* Lienzo nitido del tamano de su caja */
+    function lienzo(c) {
+      const e = Math.min(devicePixelRatio || 1, 2), k = c.getContext('2d'), w = c.clientWidth, h = c.clientHeight;
+      c.width = w * e; c.height = h * e; k.setTransform(e, 0, 0, e, 0, 0); return { k, w, h };
+    }
+    addEventListener('load', () => { if (location.hash === '#carta') abrirCarta(); });
+
+    /* La clave: el dia en que empezo todo */
+    const CLAVE = [14, 11, 2025];
+    const MESES = ['ENE', 'FEB', 'MAR', 'ABR', 'MAY', 'JUN', 'JUL', 'AGO', 'SEP', 'OCT', 'NOV', 'DIC'], LARGOS = ['enero', 'febrero', 'marzo', 'abril', 'mayo', 'junio', 'julio', 'agosto', 'septiembre', 'octubre', 'noviembre', 'diciembre'];
+    const LISTAS = [Array.from({ length: 31 }, (_, i) => i + 1), MESES, Array.from({ length: 7 }, (_, i) => CLAVE[2] - 4 + i)], META = [CLAVE[0] - 1, CLAVE[1] - 1, 4], INICIO = [7, 5, 6];
+    const caja = $('caja'), placa = $('placa'), indicio = $('indicio'), pie = $('pie'), cerrada = $('cerrada');
+    let abierta = false, tocadas = 0;
+    const modulo = (a, n) => ((a % n) + n) % n;
+    const ruedas = [...document.querySelectorAll('.rueda')].map((el, i) => {
+      const lista = LISTAS[i], n = lista.length, filas = [-2, -1, 0, 1, 2].map(() => el.appendChild(document.createElement('span'))), r = { el, i, n, pos: INICIO[i], meta: INICIO[i], toma: null, quieta: false };
+      r.valor = () => modulo(Math.round(r.pos), n);
+      r.pintar = () => {
+        const b = Math.round(r.pos), alto = filas[0].offsetHeight;
+        filas.forEach((f, j) => { const k = j - 2, d = k - (r.pos - b), t = String(lista[modulo(b + k, n)]); if (f.textContent !== t) f.textContent = t; f.style.transform = `translateY(${(Math.sin(d * .62) / .62 * alto).toFixed(1)}px) scaleY(${Math.max(.2, Math.cos(d * .62)).toFixed(3)})`; });
+        const v = r.valor(); el.setAttribute('aria-valuenow', v + 1); el.setAttribute('aria-valuetext', i === 1 ? LARGOS[v] : lista[v]);
+      };
+      r.mover = d => { if (abierta) return; r.meta = Math.round(r.meta) + d; r.quieta = false; el.classList.remove('bien'); avance(); rodar(); };
+      el.addEventListener('pointerdown', e => { if (abierta) return; r.toma = { y: e.clientY, p: r.pos, v: 0, ay: e.clientY, at: e.timeStamp, d: 0 }; el.classList.remove('bien'); r.quieta = false; el.setPointerCapture(e.pointerId); avance(); });
+      el.addEventListener('pointermove', e => { const t = r.toma; if (!t) return; const alto = filas[0].offsetHeight, antes = Math.round(r.pos); t.d = Math.max(t.d, Math.abs(e.clientY - t.y)); r.pos = r.meta = t.p - (e.clientY - t.y) / alto; const dt = e.timeStamp - t.at; if (dt > 0) { t.v = t.v * .5 + (-(e.clientY - t.ay) / alto / dt) * .5; t.ay = e.clientY; t.at = e.timeStamp; } if (Math.round(r.pos) !== antes) vibra(5); r.pintar(); });
+      const soltar = e => {
+        const t = r.toma; if (!t) return; r.toma = null;
+        if (t.d < 6) { const q = el.getBoundingClientRect(); r.meta = Math.round(r.pos) + (e.clientY < q.top + q.height / 2 - q.height * .12 ? -1 : 1); } else r.meta = Math.round(r.pos + (e.timeStamp - t.at < 70 ? entre(-9, t.v * 170, 9) : 0));
+        rodar();
+      };
+      el.addEventListener('pointerup', soltar); el.addEventListener('pointercancel', soltar);
+      el.addEventListener('wheel', e => { e.preventDefault(); if (e.timeStamp - (r.w || 0) < 70) return; r.w = e.timeStamp; r.mover(Math.sign(e.deltaY)); }, { passive: false });
+      el.addEventListener('keydown', e => { const d = { ArrowDown: 1, ArrowRight: 1, ArrowUp: -1, ArrowLeft: -1, PageDown: 5, PageUp: -5 }[e.key]; if (d) { e.preventDefault(); r.mover(d); } });
+      el.setAttribute('aria-valuemin', 1); el.setAttribute('aria-valuemax', n); r.pintar(); return r;
+    });
+    addEventListener('resize', () => ruedas.forEach(r => r.pintar()));
+    let rodando = false;
+    function rodar() {
+      if (rodando) return; rodando = true;
+      (function paso() {
+        let sigue = false;
+        for (const r of ruedas) { if (r.toma) { sigue = true; continue; } const d = r.meta - r.pos; if (Math.abs(d) > .004) { r.pos += quieto.matches ? d : d * .17; sigue = true; r.pintar(); } else if (!r.quieta) { r.pos = r.meta; r.pintar(); r.quieta = true; const bien = r.valor() === META[r.i]; if (bien && !r.el.classList.contains('bien')) vibra(22); r.el.classList.toggle('bien', bien); tocadas++; revisar(); } }
+        if (sigue) requestAnimationFrame(paso); else rodando = false;
+      })();
+    }
+    /* Cada rueda brilla cuando llega a su lugar */
+    function revisar() {
+      if (abierta) return; const van = ruedas.filter(r => r.quieta && r.valor() === META[r.i]).length;
+      if (van === 3) return abrir(); if (van === 2) indicio.textContent = 'Falta una.'; else if (van === 1) indicio.textContent = 'Esa es. Faltan dos.'; else if (tocadas === 4) indicio.textContent = 'Cuando una brilla, va bien.';
+    }
+    ruedas.forEach(r => { r.quieta = true; });
+    let pistas = 0;
+    $('soplar').onclick = () => {
+      if (abierta) return; avance(); pistas++;
+      if (pistas === 1) indicio.textContent = 'El día es el mismo que celebramos cada mes.';
+      else if (pistas === 2) { indicio.textContent = `Fue en ${LARGOS[CLAVE[1] - 1]} de ${CLAVE[2]}.`; $('soplar').textContent = 'Ábrala por mí'; }
+      else { $('soplar').style.visibility = 'hidden'; indicio.textContent = ''; ruedas.forEach((r, i) => setTimeout(() => { let d = modulo(META[i] - r.valor(), r.n); if (d > r.n / 2) d -= r.n; r.mover(d); }, i * 450)); }
+    };
+
+    /* Se abre: salen las fotos una por una y entre todas forman un 2 */
+    const joyas = [...document.querySelectorAll('.joya')]; let apurar = null;
+    const turno = ms => new Promise(r => { const t = setTimeout(fin, quieto.matches ? Math.max(ms, 900) : ms); function fin() { clearTimeout(t); apurar = null; r(); } apurar = fin; });
+    escena.addEventListener('pointerdown', e => { if (apurar && !e.target.closest('#cerrada')) apurar(); });
+    async function abrir() {
+      abierta = true; clearTimeout(rato); indicio.textContent = 'Esa era.'; vibra([30, 60, 30, 60, 90]); await pausa(850); escena.classList.add('abierto'); brillar(); await pausa(1150);
+      const zona = $('dos').getBoundingClientRect(), boca = { x: zona.left + zona.width / 2, y: caja.getBoundingClientRect().top + caja.offsetWidth * .16 }, lejos = innerWidth > innerHeight && innerHeight < 520;
+      const J = joyas.map(j => { const r = j.getBoundingClientRect(); return { j, x: r.left + r.width / 2, y: r.top + r.height / 2, w: r.width, h: r.height }; }), cx = zona.left + zona.width / 2, cy = zona.top + zona.height * .5, grande = Math.min(zona.width * .86, zona.height * .8) / J[0].w, ms = quieto.matches ? 1 : 0;
+      for (const [i, q] of J.entries()) {
+        const de = `translate(${boca.x - q.x}px,${boca.y - q.y + q.h * .4}px) scale(.35)`, en = `translate(${cx - q.x}px,${cy - q.y}px) scale(${grande.toFixed(2)})`; q.j.style.zIndex = 5; pie.textContent = q.j.dataset.pie;
+        q.j.animate([{ opacity: 0, transform: de }, { opacity: 1, offset: .3 }, { opacity: 1, transform: en }], { duration: ms || 720, easing: 'cubic-bezier(.23,1,.32,1)', fill: 'both' }); await turno(i < 2 ? 1900 : 1550);
+        q.j.animate([{ opacity: 1, transform: en }, { opacity: 1, transform: 'none' }], { duration: ms || 620, easing: 'cubic-bezier(.77,0,.175,1)', fill: 'both' }).finished.then(() => { q.j.style.zIndex = 1; }); pie.textContent = ''; await pausa(230);
+      }
+      await pausa(650); pie.textContent = 'Dos años. Y queda algo en el fondo.'; vibra([20, 50, 20]);
+      joyas.forEach((j, i) => j.animate([{ transform: 'none' }, { transform: 'scale(1.12)' }, { transform: 'none' }], { duration: ms || 600, delay: quieto.matches ? 0 : i * 55, easing: 'ease-in-out' }));
+      await pausa(900); cerrada.classList.add('si'); cerrada.tabIndex = 0; await pausa(1400); if (!quieto.matches) cerrada.classList.add('lista'); rato = setTimeout(() => { pie.textContent = 'Toque la carta.'; }, 5000);
+    }
+    cerrada.onclick = async () => {
+      if (cerrada.ya) return; cerrada.ya = true; clearTimeout(rato); vibra(30); pie.textContent = ''; const r = cerrada.getBoundingClientRect(), h = $('hoja');
+      const a = `inset(${r.top}px ${innerWidth - r.right}px ${Math.max(0, innerHeight - r.bottom)}px ${r.left}px round 4px)`; h.style.opacity = 1; await h.animate([{ clipPath: a, opacity: 0 }, { clipPath: a, opacity: 1, offset: .12 }, { clipPath: 'inset(0 0 0 0)', opacity: 1 }], { duration: quieto.matches ? 1 : 1050, easing: 'cubic-bezier(.77,0,.175,1)', fill: 'both' }).finished; abrirCarta();
+    };
+    /* Polvo dorado que sube de la caja */
+    function brillar() {
+      if (quieto.matches) return; const c = lienzo($('polvo')), P = Array.from({ length: 70 }, () => ({ x: Math.random(), y: 1 + Math.random() * .9, v: .0011 + Math.random() * .0024, t: .7 + Math.random() * 1.9, f: Math.random() * 6.283 }));
+      (function sube(t) { if (raiz.classList.contains('abierta')) return; c.k.clearRect(0, 0, c.w, c.h); c.k.fillStyle = '#ffe3a1'; for (const p of P) { p.y -= p.v; if (p.y < -.03) { p.y = 1.03; p.x = Math.random(); } c.k.globalAlpha = entre(0, p.y * 1.3, 1) * (.35 + .6 * (1 + Math.sin(t / 260 + p.f)) / 2); c.k.beginPath(); c.k.arc((p.x + Math.sin(t / 1500 + p.f) * .02) * c.w, p.y * c.h, p.t, 0, 6.283); c.k.fill(); } requestAnimationFrame(sube); })(0);
+    }
   </script>
 </body>
 </html>
